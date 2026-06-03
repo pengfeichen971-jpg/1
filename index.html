@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>森联科智能科技 | AI全周期解决方案服务商</title>
+  <meta name="description" content="森联科智能科技提供超级IP智能体、智能客服、数字人小程序、数字孪生系统等AI+场景全周期解决方案。">
+  <style>
+    :root {
+      --bg: #060b18;
+      --panel: rgba(12, 21, 42, .76);
+      --panel-2: rgba(18, 31, 58, .88);
+      --line: rgba(111, 232, 255, .22);
+      --text: #eef7ff;
+      --muted: #a7b6cf;
+      --cyan: #56e7ff;
+      --blue: #367cff;
+      --lime: #9dff83;
+      --pink: #ff62b7;
+      --orange: #ffb35a;
+      --radius: 8px;
+      --shadow: 0 24px 80px rgba(0, 0, 0, .38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      min-height: 100vh;
+      font-family: Inter, "PingFang SC", "Microsoft YaHei", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 18% 8%, rgba(54, 124, 255, .30), transparent 32%),
+        radial-gradient(circle at 82% 4%, rgba(255, 98, 183, .18), transparent 26%),
+        linear-gradient(180deg, #050914 0%, #071326 44%, #060a15 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(86, 231, 255, .07) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(86, 231, 255, .07) 1px, transparent 1px);
+      background-size: 52px 52px;
+      mask-image: linear-gradient(to bottom, rgba(0,0,0,.75), transparent 82%);
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background: linear-gradient(115deg, transparent 0%, rgba(86, 231, 255, .05) 46%, transparent 58%);
+      z-index: -1;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    button { font: inherit; }
+
+    .shell { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      border-bottom: 1px solid rgba(255,255,255,.08);
+      background: rgba(5, 9, 20, .76);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav-inner {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 182px; }
+
+    .brand-mark {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(86, 231, 255, .55);
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: #06111f;
+      background: linear-gradient(135deg, var(--cyan), #ffffff 48%, var(--blue));
+      box-shadow: 0 0 28px rgba(86, 231, 255, .42);
+      font-weight: 900;
+    }
+
+    .brand-name { font-size: 17px; font-weight: 800; letter-spacing: .02em; }
+    .brand-sub { margin-top: 2px; color: var(--muted); font-size: 11px; }
+
+    .nav-links { display: flex; align-items: center; justify-content: center; gap: 22px; color: #c8d8ee; font-size: 14px; }
+    .nav-links a { transition: color .2s ease; }
+    .nav-links a:hover { color: var(--cyan); }
+
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+
+    .btn {
+      min-height: 42px;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 10px 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: transform .2s ease, border-color .2s ease, background .2s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { color: #04101f; background: linear-gradient(135deg, var(--cyan), #9dff83); font-weight: 800; box-shadow: 0 14px 36px rgba(86, 231, 255, .22); }
+    .btn-ghost { color: var(--text); border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.05); }
+
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 72px);
+      padding: 68px 0 44px;
+      display: grid;
+      align-items: center;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(360px, 520px);
+      gap: 44px;
+      align-items: center;
+    }
+
+    .hero-grid > * { min-width: 0; }
+
+    .eyebrow {
+      width: fit-content;
+      border: 1px solid rgba(86, 231, 255, .32);
+      border-radius: 999px;
+      padding: 8px 12px;
+      color: #dffaff;
+      background: rgba(86, 231, 255, .08);
+      font-size: 13px;
+      letter-spacing: .02em;
+    }
+
+    h1 {
+      margin-top: 24px;
+      max-width: 760px;
+      font-size: clamp(42px, 6.2vw, 76px);
+      line-height: 1.04;
+      letter-spacing: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .hero-copy {
+      margin-top: 24px;
+      max-width: 660px;
+      color: #c3d2e9;
+      font-size: 18px;
+      line-height: 1.85;
+    }
+
+    .hero-actions { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 14px; }
+
+    .hero-stats {
+      margin-top: 42px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(120px, 1fr));
+      gap: 12px;
+      max-width: 650px;
+    }
+
+    .stat {
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      padding: 16px;
+      background: rgba(255,255,255,.045);
+    }
+
+    .stat strong { display: block; color: var(--cyan); font-size: 25px; line-height: 1; }
+    .stat span { display: block; margin-top: 8px; color: var(--muted); font-size: 13px; }
+
+    .command {
+      position: relative;
+      min-height: 570px;
+      border: 1px solid rgba(86, 231, 255, .22);
+      border-radius: 8px;
+      padding: 22px;
+      background: linear-gradient(180deg, rgba(12, 21, 42, .82), rgba(7, 13, 28, .92));
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .command::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, transparent 0 48%, rgba(86,231,255,.10) 50%, transparent 52%),
+        linear-gradient(0deg, transparent 0 48%, rgba(86,231,255,.08) 50%, transparent 52%);
+      background-size: 120px 120px;
+      opacity: .55;
+    }
+
+    .command-head,
+    .command-body,
+    .command-foot { position: relative; z-index: 1; }
+
+    .command-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+
+    .status { display: flex; align-items: center; gap: 8px; color: #cdf7ff; font-size: 13px; }
+    .pulse { width: 9px; height: 9px; border-radius: 50%; background: var(--lime); box-shadow: 0 0 18px var(--lime); animation: pulse 1.7s infinite; }
+
+    .chip {
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 999px;
+      padding: 7px 10px;
+      color: var(--muted);
+      background: rgba(255,255,255,.05);
+      font-size: 12px;
+    }
+
+    .core {
+      width: 240px;
+      height: 240px;
+      margin: 38px auto 22px;
+      position: relative;
+      display: grid;
+      place-items: center;
+    }
+
+    .ring {
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(86, 231, 255, .32);
+      border-radius: 50%;
+      animation: rotate 18s linear infinite;
+    }
+
+    .ring:nth-child(2) { inset: 28px; border-color: rgba(255, 98, 183, .28); animation-duration: 13s; animation-direction: reverse; }
+    .ring:nth-child(3) { inset: 56px; border-color: rgba(157, 255, 131, .28); animation-duration: 10s; }
+    .ring::before,
+    .ring::after {
+      content: "";
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--cyan);
+      box-shadow: 0 0 18px var(--cyan);
+    }
+    .ring::before { top: 18%; left: 7%; }
+    .ring::after { right: 12%; bottom: 15%; background: var(--pink); box-shadow: 0 0 18px var(--pink); }
+
+    .core-center {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #06111f;
+      background: radial-gradient(circle at 30% 25%, #ffffff, var(--cyan) 42%, var(--blue));
+      box-shadow: 0 0 70px rgba(86, 231, 255, .56);
+      font-weight: 900;
+      text-align: center;
+      line-height: 1.15;
+    }
+
+    .nodes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+    .node {
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      padding: 14px;
+      background: rgba(255,255,255,.06);
+    }
+
+    .node b { display: block; margin-bottom: 8px; font-size: 14px; }
+    .meter { height: 5px; border-radius: 99px; background: rgba(255,255,255,.10); overflow: hidden; }
+    .meter span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--cyan), var(--lime)); }
+
+    .command-foot {
+      margin-top: 18px;
+      border-top: 1px solid rgba(255,255,255,.10);
+      padding-top: 16px;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    section { padding: 86px 0; }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 28px;
+      margin-bottom: 30px;
+    }
+
+    .section-kicker { color: var(--cyan); font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+    h2 { margin-top: 10px; font-size: clamp(30px, 4vw, 48px); line-height: 1.15; letter-spacing: 0; }
+    .section-desc { max-width: 520px; color: var(--muted); line-height: 1.8; font-size: 16px; }
+
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+    .product {
+      min-height: 340px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      padding: 22px;
+      background: var(--panel);
+      box-shadow: 0 14px 45px rgba(0,0,0,.20);
+      position: relative;
+      overflow: hidden;
+      transition: transform .22s ease, border-color .22s ease;
+    }
+
+    .product:hover { transform: translateY(-4px); border-color: rgba(86,231,255,.55); }
+
+    .product::after {
+      content: "";
+      position: absolute;
+      left: 22px;
+      right: 22px;
+      top: 0;
+      height: 2px;
+      background: linear-gradient(90deg, var(--cyan), transparent);
+    }
+
+    .product-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      color: #07101f;
+      background: linear-gradient(135deg, var(--cyan), #fff);
+      font-size: 22px;
+      font-weight: 900;
+    }
+
+    .product h3 { margin-top: 22px; font-size: 21px; line-height: 1.35; }
+    .product p { margin-top: 14px; color: var(--muted); line-height: 1.75; font-size: 14px; }
+    .product ul { margin-top: 18px; display: grid; gap: 9px; list-style: none; color: #d9e8fb; font-size: 13px; }
+    .product li { display: flex; gap: 8px; }
+    .product li::before { content: ""; width: 6px; height: 6px; margin-top: 7px; border-radius: 50%; background: var(--lime); flex: 0 0 auto; }
+
+    .feature-band {
+      border: 1px solid rgba(86, 231, 255, .18);
+      border-radius: 8px;
+      background: linear-gradient(135deg, rgba(15, 29, 58, .86), rgba(7, 12, 26, .92));
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      box-shadow: var(--shadow);
+    }
+
+    .feature-copy { padding: 44px; }
+    .feature-copy h3 { font-size: 31px; line-height: 1.25; }
+    .feature-copy p { margin-top: 16px; color: var(--muted); line-height: 1.85; }
+
+    .flow-list { margin-top: 28px; display: grid; gap: 12px; }
+    .flow-item { display: grid; grid-template-columns: 34px 1fr; gap: 14px; align-items: start; }
+    .flow-num { width: 34px; height: 34px; border-radius: 8px; background: rgba(86,231,255,.12); color: var(--cyan); display: grid; place-items: center; font-weight: 900; border: 1px solid rgba(86,231,255,.28); }
+    .flow-item b { display: block; margin-bottom: 5px; }
+    .flow-item span { color: var(--muted); font-size: 14px; line-height: 1.6; }
+
+    .miniapp-wrap {
+      min-height: 100%;
+      padding: 34px;
+      display: grid;
+      align-items: center;
+      background:
+        linear-gradient(135deg, rgba(86,231,255,.06), transparent 44%),
+        rgba(255,255,255,.035);
+      border-left: 1px solid rgba(255,255,255,.10);
+    }
+
+    .phone {
+      width: min(330px, 100%);
+      margin: 0 auto;
+      border: 1px solid rgba(255,255,255,.18);
+      border-radius: 28px;
+      padding: 14px;
+      background: #08111f;
+      box-shadow: 0 22px 70px rgba(0,0,0,.36), 0 0 45px rgba(86,231,255,.18);
+    }
+
+    .phone-screen {
+      border-radius: 18px;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 18%, rgba(86, 231, 255, .30), transparent 34%),
+        linear-gradient(180deg, #f8fbff 0%, #eef5ff 100%);
+      aspect-ratio: 9 / 16;
+      display: grid;
+      align-items: stretch;
+    }
+
+    .screen-panel { padding: 24px 18px; color: #101828; display: grid; gap: 12px; align-content: start; }
+    .screen-avatar {
+      width: 116px;
+      height: 116px;
+      margin: 12px auto 8px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 24%, #ffffff, #55e8ff 42%, #276fff);
+      box-shadow: 0 16px 45px rgba(35, 107, 255, .26);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      color: #06111f;
+      text-align: center;
+      line-height: 1.18;
+    }
+    .screen-panel strong { font-size: 18px; text-align: center; }
+    .screen-tag { width: fit-content; margin: 0 auto 4px; border-radius: 999px; padding: 6px 10px; background: #e7f8ff; color: #12617a; font-size: 12px; font-weight: 800; }
+    .screen-line { height: 9px; border-radius: 99px; background: #e6edf5; }
+    .screen-line:nth-child(3) { width: 74%; }
+    .screen-line:nth-child(4) { width: 88%; }
+    .screen-button { margin-top: 4px; height: 38px; border-radius: 8px; background: linear-gradient(135deg, #236bff, #56e7ff); }
+
+    .industries {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    .industry {
+      border: 1px solid rgba(255,255,255,.10);
+      border-radius: var(--radius);
+      min-height: 142px;
+      padding: 18px;
+      background: rgba(255,255,255,.045);
+    }
+
+    .industry b { display: block; font-size: 17px; margin-bottom: 10px; }
+    .industry span { color: var(--muted); line-height: 1.65; font-size: 13px; }
+
+    .cases { display: grid; grid-template-columns: 1.15fr .85fr; gap: 16px; }
+
+    .case-main,
+    .case-side {
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: var(--radius);
+      background: var(--panel-2);
+      padding: 28px;
+    }
+
+    .case-main h3 { font-size: 28px; line-height: 1.28; }
+    .case-main p { margin-top: 14px; color: var(--muted); line-height: 1.8; }
+
+    .value-grid { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+    .value { border: 1px solid rgba(255,255,255,.10); border-radius: var(--radius); padding: 16px; background: rgba(255,255,255,.05); }
+    .value strong { display: block; color: var(--lime); font-size: 28px; line-height: 1; }
+    .value span { display: block; margin-top: 10px; color: var(--muted); font-size: 13px; line-height: 1.55; }
+
+    .case-side { display: grid; gap: 14px; }
+    .stack-item { border-left: 2px solid var(--cyan); padding-left: 14px; }
+    .stack-item b { display: block; margin-bottom: 6px; }
+    .stack-item span { color: var(--muted); font-size: 14px; line-height: 1.65; }
+
+    .cta {
+      padding: 42px;
+      border: 1px solid rgba(86,231,255,.22);
+      border-radius: 8px;
+      background:
+        linear-gradient(135deg, rgba(86,231,255,.16), transparent 42%),
+        linear-gradient(315deg, rgba(157,255,131,.12), transparent 44%),
+        rgba(9, 17, 34, .92);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .cta h2 { margin-top: 0; font-size: clamp(28px, 4vw, 44px); }
+    .cta p { margin-top: 12px; color: #c5d5eb; line-height: 1.8; max-width: 720px; }
+
+    .footer {
+      border-top: 1px solid rgba(255,255,255,.09);
+      padding: 34px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+
+    @keyframes rotate { to { transform: rotate(360deg); } }
+    @keyframes pulse { 0%, 100% { opacity: .55; transform: scale(.9); } 50% { opacity: 1; transform: scale(1.18); } }
+
+    @media (max-width: 1100px) {
+      .product-grid { grid-template-columns: repeat(2, 1fr); }
+      .industries { grid-template-columns: repeat(2, 1fr); }
+      .hero-grid, .feature-band, .cases { grid-template-columns: 1fr; }
+      .command { min-height: 520px; }
+      .miniapp-wrap { border-left: 0; border-top: 1px solid rgba(255,255,255,.10); }
+    }
+
+    @media (max-width: 760px) {
+      .shell { width: min(100% - 28px, 390px); }
+      .nav-inner { height: auto; min-height: 66px; padding: 12px 0; align-items: center; gap: 10px; }
+      .brand { min-width: 0; flex: 1 1 auto; }
+      .brand-mark { width: 36px; height: 36px; flex: 0 0 auto; }
+      .brand-name { font-size: 16px; }
+      .brand-sub { font-size: 10px; }
+      .nav-links { display: none; }
+      .nav-actions { display: none; }
+      .hero { padding: 44px 0 28px; min-height: auto; }
+      .hero-grid { gap: 28px; }
+      h1 { font-size: 34px; line-height: 1.18; word-break: break-all; }
+      .hero-copy { font-size: 16px; }
+      .hero-stats, .product-grid, .industries, .value-grid { grid-template-columns: 1fr; }
+      .section-head { display: block; }
+      .section-desc { margin-top: 14px; }
+      section { padding: 58px 0; }
+      .command { padding: 16px; min-height: 480px; }
+      .core { width: 210px; height: 210px; }
+      .nodes { grid-template-columns: 1fr; }
+      .feature-copy, .case-main, .case-side, .cta { padding: 24px; }
+      .cta { grid-template-columns: 1fr; }
+      .footer-inner { display: grid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav">
+    <div class="shell nav-inner">
+      <a class="brand" href="#top" aria-label="森联科智能科技首页">
+        <div class="brand-mark">M</div>
+        <div>
+          <div class="brand-name">森联科智能科技</div>
+          <div class="brand-sub">AI Full-Cycle Solutions</div>
+        </div>
+      </a>
+      <nav class="nav-links" aria-label="主导航">
+        <a href="#projects">核心项目</a>
+        <a href="#miniapp">数字人小程序</a>
+        <a href="#industries">行业场景</a>
+        <a href="#process">服务闭环</a>
+        <a href="#contact">合作咨询</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary" href="#contact">预约方案</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div>
+          <div class="eyebrow">AI驱动创新 · 智领产业未来</div>
+          <h1>让智能创造触手可及，重构企业增长现场</h1>
+          <p class="hero-copy">
+            森联科智能科技是一家专注人工智能产业化落地的科技企业，提供从咨询规划、算法开发、系统部署到持续优化的全周期AI解决方案。我们围绕“AI + 场景”，为政府、事业单位、企业及个人打造可交付、可运营、可增长的智能系统。
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">查看核心项目</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat"><strong>4</strong><span>重点AI产品方向</span></div>
+            <div class="stat"><strong>12+</strong><span>重点行业场景覆盖</span></div>
+            <div class="stat"><strong>7×24</strong><span>数字员工持续在线</span></div>
+          </div>
+        </div>
+
+        <div class="command" aria-label="AI智能中枢视觉面板">
+          <div class="command-head">
+            <div class="status"><span class="pulse"></span>AI智能中枢运行中</div>
+            <div class="chip">SLK AI OS</div>
+          </div>
+          <div class="command-body">
+            <div class="core">
+              <div class="ring"></div>
+              <div class="ring"></div>
+              <div class="ring"></div>
+              <div class="core-center">AI<br>AGENT</div>
+            </div>
+            <div class="nodes">
+              <div class="node"><b>超级IP智能体</b><div class="meter"><span style="width:92%"></span></div></div>
+              <div class="node"><b>多平台智能客服</b><div class="meter"><span style="width:86%"></span></div></div>
+              <div class="node"><b>数字人小程序</b><div class="meter"><span style="width:78%"></span></div></div>
+              <div class="node"><b>数字孪生系统</b><div class="meter"><span style="width:88%"></span></div></div>
+            </div>
+          </div>
+          <div class="command-foot">
+            <span>模型编排 / 知识库 / 工作流 / 私有化部署</span>
+            <span>01:38:26</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Core Projects</div>
+            <h2>四大项目，构建企业AI增长引擎</h2>
+          </div>
+          <p class="section-desc">围绕品牌获客、客户服务、数字人营销、实验室运营四类高价值场景，形成从前端触达到后台决策的完整智能化能力。</p>
+        </div>
+
+        <div class="product-grid">
+          <article class="product">
+            <div class="product-icon">IP</div>
+            <h3>超级IP智能体项目</h3>
+            <p>以企业创始人、专家顾问、品牌主理人等超级IP为核心，训练专属表达风格、知识体系与服务流程，让内容生产、私域互动和转化承接自动运转。</p>
+            <ul>
+              <li>IP人设知识库与口吻训练</li>
+              <li>短视频脚本、直播话术、私域SOP生成</li>
+              <li>多智能体协作完成线索培育</li>
+            </ul>
+          </article>
+
+          <article class="product">
+            <div class="product-icon">CS</div>
+            <h3>智能客服</h3>
+            <p>面向淘宝、千牛、拼多多、企业微信等平台搭建统一客服中台，自动识别售前咨询、售后工单和高意向线索，降低人工压力并提升响应质量。</p>
+            <ul>
+              <li>电商平台问答与订单场景联动</li>
+              <li>企业微信私域客户分层运营</li>
+              <li>人工接管、质检复盘、话术优化</li>
+            </ul>
+          </article>
+
+          <article class="product">
+            <div class="product-icon">DH</div>
+            <h3>数字人小程序</h3>
+            <p>将企业资质、产品讲解、数字名片、AI导购与数字人播报集成到小程序中，帮助企业快速建立可展示、可咨询、可沉淀客户资产的移动入口。</p>
+            <ul>
+              <li>数字人形象与企业信息展示</li>
+              <li>产品介绍、资质查询、表单留资</li>
+              <li>微信生态传播与客户追踪</li>
+            </ul>
+          </article>
+
+          <article class="product">
+            <div class="product-icon">DT</div>
+            <h3>数字孪生系统</h3>
+            <p>面向智能实验室综合平台，融合设备、空间、流程和安全数据，构建可视化运行态势，实现实验室资产、环境、任务与风险的统一监管。</p>
+            <ul>
+              <li>实验室三维态势与设备状态监控</li>
+              <li>能耗、安全、预约、巡检一体化</li>
+              <li>AI预警与运营决策驾驶舱</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="miniapp">
+      <div class="shell">
+        <div class="feature-band">
+          <div class="feature-copy">
+            <div class="section-kicker">Digital Human Mini Program</div>
+            <h3>把企业可信信息、数字人讲解和客户咨询装进一个小程序</h3>
+            <p>围绕客户“看得见、问得清、留得下”的移动端路径，数字人小程序可承接企业介绍、工商资质、产品货架、数字人播报、AI问答和线索表单，帮助企业快速建立可信展示与移动端转化入口。</p>
+            <div class="flow-list">
+              <div class="flow-item"><div class="flow-num">1</div><div><b>可信展示</b><span>企业名称、统一社会信用代码、登记机关、地址等主体信息清晰呈现。</span></div></div>
+              <div class="flow-item"><div class="flow-num">2</div><div><b>数字人讲解</b><span>用数字人介绍产品、案例和服务流程，适合招商、展会、直播和私域传播。</span></div></div>
+              <div class="flow-item"><div class="flow-num">3</div><div><b>AI互动留资</b><span>客户咨询自动应答，高意向客户进入企业微信或CRM继续跟进。</span></div></div>
+            </div>
+          </div>
+          <div class="miniapp-wrap">
+            <div class="phone" aria-label="数字人小程序移动端预览">
+              <div class="phone-screen">
+                <div class="screen-panel">
+                  <div class="screen-avatar">AI<br>数字人</div>
+                  <div class="screen-tag">企业可信名片</div>
+                  <strong>陕西森联科智能科技有限公司</strong>
+                  <div class="screen-line"></div>
+                  <div class="screen-line"></div>
+                  <div class="screen-line"></div>
+                  <div class="screen-button"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="industries">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">AI + Scenario</div>
+            <h2>从实验室到生产现场的规模化落地</h2>
+          </div>
+          <p class="section-desc">融合机器学习、深度学习、图像处理、自然语言处理、多智能体和大模型能力，服务零售电商、智慧医疗、航天遥感、智能家居、智慧金融、交通运输、工业能源等行业。</p>
+        </div>
+        <div class="industries">
+          <div class="industry"><b>零售电商</b><span>数字人直播带货、智能推荐、智能客服、私域转化。</span></div>
+          <div class="industry"><b>智慧医疗</b><span>医学影像分析、辅助诊断、患者监护和个性化治疗支持。</span></div>
+          <div class="industry"><b>航天遥感</b><span>遥感数据识别、动目标检测、农作物长势与灾害监测。</span></div>
+          <div class="industry"><b>智慧金融</b><span>欺诈检测、风险评估、财报风险识别和智能投顾辅助。</span></div>
+          <div class="industry"><b>制造工业</b><span>设备预测维护、生产流程优化、智能工厂运营驾驶舱。</span></div>
+          <div class="industry"><b>智慧教育</b><span>教学资料生成、作业批改、个性化辅导与学习资源推荐。</span></div>
+          <div class="industry"><b>交通运输</b><span>辅助驾驶、交通流量优化、智能物流调度与安全预警。</span></div>
+          <div class="industry"><b>智能家居</b><span>设备联动、能源管理、家庭安全监控和个性化控制。</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="process">
+      <div class="shell">
+        <div class="cases">
+          <div class="case-main">
+            <div class="section-kicker">Value</div>
+            <h3>用可验证的业务指标，衡量AI项目是否真正落地</h3>
+            <p>森联科智能科技围绕客户需求打造“咨询-开发-落地-运维”一体化闭环，帮助客户把AI能力从演示系统推进到真实业务现场。项目交付不止于模型调用，更覆盖知识工程、系统集成、组织协同和持续优化。</p>
+            <div class="value-grid">
+              <div class="value"><strong>22%</strong><span>数字人直播场景转化率提升参考值</span></div>
+              <div class="value"><strong>60%</strong><span>直播与客服等重复岗位人力成本下降参考值</span></div>
+              <div class="value"><strong>40%</strong><span>AI辅助诊断等流程效率提升参考值</span></div>
+            </div>
+          </div>
+          <div class="case-side">
+            <div class="stack-item"><b>咨询规划</b><span>梳理业务目标、数据基础、系统边界和投入产出模型，确定优先级。</span></div>
+            <div class="stack-item"><b>算法开发</b><span>围绕垂直领域训练高精度模型，接入大模型、多智能体和企业知识库。</span></div>
+            <div class="stack-item"><b>系统部署</b><span>支持云端、私有化、混合部署，打通小程序、电商平台、企业微信和内部系统。</span></div>
+            <div class="stack-item"><b>持续优化</b><span>通过数据回流、人工质检、效果复盘和模型迭代，持续提升业务表现。</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="shell">
+        <div class="cta">
+          <div>
+            <h2>把你的业务场景，升级成可运营的AI系统</h2>
+            <p>无论是超级IP智能体、智能客服、数字人小程序，还是智能实验室数字孪生平台，我们都可以从需求调研开始，给出可落地的产品路径和交付方案。</p>
+          </div>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#projects">查看项目方案</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <div>森联科智能科技 · 人工智能全周期解决方案服务商</div>
+      <div>地址：陕西省西安市雁塔区科技产业园科技路10号通达大厦</div>
+    </div>
+  </footer>
+</body>
+</html>
